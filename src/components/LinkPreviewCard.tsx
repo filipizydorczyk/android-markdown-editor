@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import { Card, Text, TouchableRipple, useTheme } from 'react-native-paper';
 
-import { fetchLinkMetadata, type LinkMetadata } from '../services/html';
+import type { LinkMetadata } from '../model/link';
+import { fetchLinkMetadata } from '../services/html';
 
 type LinkPreviewCardProps = {
   url: string;

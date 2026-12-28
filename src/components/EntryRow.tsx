@@ -3,7 +3,7 @@ import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { Checkbox, List } from 'react-native-paper';
 
 import { useSearchStore } from '../stores/useSearchStore';
-import { type Entry, isDirectory } from '../utils/notes';
+import { type Entry, isDirectory } from '../model/notes';
 import { HOLD_DELAY_MS } from './HoldPreview';
 
 interface LeftSlotProps {

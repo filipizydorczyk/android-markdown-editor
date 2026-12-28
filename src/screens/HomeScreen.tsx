@@ -30,7 +30,7 @@ import {
   findParentPath,
   getDirectoryTrail,
   isDirectory,
-} from '../utils/notes';
+} from '../model/notes';
 import type { RootStackParamList } from '../navigation/types';
 import { useNotesStore } from '../stores/useNotesStore';
 import { useSearchStore } from '../stores/useSearchStore';

@@ -121,16 +121,32 @@ configured.
 
 ## Note and filesystem helpers
 
-[src/utils/notes.ts](src/utils/notes.ts) contains note models, tree operations,
+Stores use block-bodied Zustand initializers: private helpers and write queues
+stay inside the `create` callback, and the returned object contains state and
+public actions. Function definitions do not live outside the initializer.
+Shared data types and their pure domain helpers belong in `src/model/`, rather
+than stores or services. This includes notes, trash, search results, settings
+defaults and theme choices, and link metadata. Note modes and content-loading
+state types are also defined in the notes model.
+
+[src/model/notes.ts](src/model/notes.ts) contains note models, tree operations,
 sorting, formatting, name validation, and breadth-first tree scanning.
+[src/services/cache.ts](src/services/cache.ts) owns note-tree cache validation,
+serialization, storage, and ordered writes.
 [src/services/filesystem.ts](src/services/filesystem.ts) contains filesystem
 rename/move operations and storage URI helpers.
+[src/services/images.ts](src/services/images.ts) owns image storage and its
+image-path helpers.
+[src/utils/markdown.ts](src/utils/markdown.ts) contains Markdown image detection
+and insertion. Utility conventions are in
+[src/utils/AGENTS.md](src/utils/AGENTS.md).
 
 ## Checks
 
 ```sh
 npx expo lint
 npx tsc --noEmit
+node --test tests\cache.test.mjs
 node --experimental-strip-types --test tests\theme.test.mjs
 node --experimental-strip-types --test tests\html.test.mjs
 ```

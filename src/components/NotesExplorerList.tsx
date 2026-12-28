@@ -10,7 +10,7 @@ import {
   getRecentNotes,
   isDirectory,
   sortEntries,
-} from '../utils/notes';
+} from '../model/notes';
 import { usePinnedStore } from '../stores/usePinnedStore';
 import type { ItemRect } from '../utils/anchoredPlacement';
 import { EntryRow } from './EntryRow';

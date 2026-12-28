@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 import { Card, Text } from 'react-native-paper';
 
 import { useSearchStore } from '../stores/useSearchStore';
-import { formatNoteDate, type Note } from '../utils/notes';
+import { formatNoteDate, type Note } from '../model/notes';
 import { HoldPreview } from './HoldPreview';
 
 interface NoteCardProps {

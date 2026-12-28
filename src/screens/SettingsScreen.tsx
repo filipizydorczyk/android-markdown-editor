@@ -10,7 +10,7 @@ import { useSearchStore } from '../stores/useSearchStore';
 import { useNotesStore } from '../stores/useNotesStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { formatBytes } from '../utils/formatBytes';
-import { themeLabels, type ThemeMode } from '../utils/theme';
+import { themeLabels, type ThemeMode } from '../model/settings';
 
 type SettingsScreenProps = NativeStackScreenProps<
   RootStackParamList,

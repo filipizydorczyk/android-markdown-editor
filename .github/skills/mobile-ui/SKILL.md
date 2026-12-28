@@ -30,7 +30,8 @@ relevant library docs rather than assuming APIs from memory.
 
 - Follow the `src/` layout in AGENTS.md: screens in `src/screens/`, navigators
   and route types in `src/navigation/`, reusable UI in `src/components/`, and
-  models/mock data in `src/data/`.
+  shared app models and pure domain helpers in `src/model/`. Storage and
+  filesystem effects belong in `src/services/`; pure helpers belong in `src/utils/`.
 - Navigation is React Navigation native stack. Add screens to the param list in
   [types.ts](../../../src/navigation/types.ts) and register them in
   [RootNavigator.tsx](../../../src/navigation/RootNavigator.tsx). Do not add a

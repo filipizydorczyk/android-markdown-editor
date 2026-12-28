@@ -7,7 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { TrashNoteDialog } from '../components/TrashNoteDialog';
 import type { RootStackParamList } from '../navigation/types';
-import { type TrashNote, useTrashStore } from '../stores/useTrashStore';
+import type { TrashNote } from '../model/trash';
+import { useTrashStore } from '../stores/useTrashStore';
 
 type TrashScreenProps = NativeStackScreenProps<RootStackParamList, 'Trash'>;
 

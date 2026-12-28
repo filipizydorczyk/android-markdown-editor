@@ -1,6 +1,6 @@
 import { Button, Dialog, Portal, RadioButton, Text } from 'react-native-paper';
 
-import { themeLabels, type ThemeMode } from '../utils/theme';
+import { themeLabels, type ThemeMode } from '../model/settings';
 
 const modes: ThemeMode[] = ['system', 'light', 'dark'];
 

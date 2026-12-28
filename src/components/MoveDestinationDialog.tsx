@@ -10,7 +10,7 @@ import {
   type Entry,
   getDirectoryTrail,
   isDirectory,
-} from '../utils/notes';
+} from '../model/notes';
 
 interface MoveDestinationDialogProps {
   visible: boolean;

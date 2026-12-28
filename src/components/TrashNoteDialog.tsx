@@ -3,7 +3,8 @@ import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { Button, Dialog, Portal } from 'react-native-paper';
 
 import { useNotesStore } from '../stores/useNotesStore';
-import { type TrashNote, useTrashStore } from '../stores/useTrashStore';
+import type { TrashNote } from '../model/trash';
+import { useTrashStore } from '../stores/useTrashStore';
 import { MarkdownPreview } from './MarkdownPreview';
 
 interface TrashNoteDialogProps {

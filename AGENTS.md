@@ -48,7 +48,9 @@ src/
   screens/             # one file per screen, e.g. HomeScreen.tsx, NoteScreen.tsx
   navigation/          # navigators (RootNavigator.tsx) and route types (types.ts)
   components/          # reusable UI, e.g. NoteCard.tsx, NoteCarousel.tsx
-  data/                # models and mock data (notes.ts)
+  model/               # shared app models and pure domain helpers
+  services/            # storage and filesystem effects
+  utils/               # pure helpers grouped by data scope; see utils/AGENTS.md
   stores/              # Zustand stores (settingsStore.ts)
 ```
 

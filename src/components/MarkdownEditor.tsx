@@ -8,7 +8,7 @@ import {
   type StyleState,
 } from 'react-native-enriched-markdown';
 
-import { containsPossibleImage } from '../utils/markdownImages';
+import { containsPossibleImage } from '../utils/markdown';
 import { WordCount } from './WordCount';
 
 type MarkdownEditorProps = {

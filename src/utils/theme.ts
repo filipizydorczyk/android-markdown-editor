@@ -1,17 +1,8 @@
 import type { MD3Theme } from 'react-native-paper';
 
-export type ThemeMode = 'system' | 'light' | 'dark';
+import type { ThemeMode } from '../model/settings';
+
 type ColorScheme = 'light' | 'dark';
-
-export const themeLabels: Record<ThemeMode, string> = {
-  system: 'System',
-  light: 'Light',
-  dark: 'Dark',
-};
-
-export function isThemeMode(value: unknown): value is ThemeMode {
-  return value === 'system' || value === 'light' || value === 'dark';
-}
 
 export function resolveThemeMode(mode: ThemeMode, systemScheme: ColorScheme | null | undefined): ColorScheme {
   return mode === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : mode;

@@ -1,10 +1,40 @@
 import { Directory, File, Paths } from 'expo-file-system';
 
 import { resolveFile } from '../../modules/vault-tree';
-import { relativeImageLink, resolveImageDirectory } from '../utils/imagePaths';
-import { findParentPath, getDirectoryTrail, type Directory as NotesDirectory } from '../utils/notes';
+import { findParentPath, getDirectoryTrail, type Directory as NotesDirectory } from '../model/notes';
 
 type PickedImage = { uri: string; name: string; mimeType?: string };
+
+function resolveImageDirectory(path: string, noteFolders: string[]): string[] {
+  const rooted = path === '~' || path.startsWith('~/');
+  if (!path || path.startsWith('/') || path.startsWith('\\') || /^[a-z]+:/i.test(path) || path.includes('\\') || (path.startsWith('~') && !rooted)) {
+    throw new Error('Enter a relative path such as ~/images or ../images.');
+  }
+  const folders = rooted ? [] : [...noteFolders];
+  for (const part of (rooted ? path.slice(1) : path).split('/')) {
+    if (!part || part === '.') continue;
+    if (part === '..') {
+      if (!folders.length) throw new Error('The photos path is outside the notes root.');
+      folders.pop();
+    } else {
+      folders.push(part);
+    }
+  }
+  return folders;
+}
+
+function relativeImageLink(noteFolders: string[], imageFolders: string[], name: string): string {
+  let common = 0;
+  while (common < noteFolders.length && common < imageFolders.length && noteFolders[common] === imageFolders[common]) {
+    common += 1;
+  }
+  const link = [
+    ...noteFolders.slice(common).map(() => '..'),
+    ...imageFolders.slice(common).map(encodeURIComponent),
+    encodeURIComponent(name),
+  ].join('/');
+  return link.startsWith('../') ? link : `./${link}`;
+}
 
 export function getNoteFolders(root: NotesDirectory, noteId: string): string[] {
   const parentIds = findParentPath(root.children, noteId);

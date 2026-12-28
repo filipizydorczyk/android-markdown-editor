@@ -12,7 +12,7 @@ import {
 } from 'react-native-gesture-handler';
 import { Icon, useTheme } from 'react-native-paper';
 
-import type { SearchResult } from '../stores/useSearchStore';
+import type { SearchResult } from '../model/search';
 import { CommandPalette, type CommandKey } from './CommandPalette';
 
 const CAPTURE_DISTANCE = 8;

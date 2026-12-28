@@ -15,6 +15,13 @@ export interface Directory {
 
 export type Entry = Note | Directory;
 
+export type NoteMode = "preview" | "edit" | "raw";
+
+export type ContentState =
+  | { status: "loading" }
+  | { status: "ready" }
+  | { status: "error"; message: string };
+
 export const NOTE_FILE_PATTERN = /\.(md|markdown|txt)$/i;
 
 export function isDirectory(entry: Entry): entry is Directory {

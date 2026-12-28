@@ -2,7 +2,7 @@ import { memo, useCallback } from 'react';
 import { FlatList, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from 'react-native-paper';
 
-import type { Note } from '../utils/notes';
+import type { Note } from '../model/notes';
 import { NoteCard } from './NoteCard';
 
 const CARD_SPACING = 12;

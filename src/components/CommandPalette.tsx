@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet } from 'react-native';
 import { Divider, List, Modal, Portal, Searchbar, Text, useTheme } from 'react-native-paper';
 
-import type { SearchResult } from '../stores/useSearchStore';
+import type { SearchResult } from '../model/search';
 
 const commands = [
   { key: 'create-directory', title: 'Create new directory', icon: 'folder-plus-outline' },

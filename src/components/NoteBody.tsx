@@ -3,21 +3,15 @@ import { useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { IconButton, Portal, Snackbar, Text, TextInput, useTheme } from 'react-native-paper';
 
+import type { ContentState, NoteMode } from '../model/notes';
 import { savePickedImage } from '../services/images';
 import { useNotesStore } from '../stores/useNotesStore';
 import { useSettingsStore } from '../stores/useSettingsStore';
-import { insertMarkdownImage } from '../utils/imagePaths';
+import { insertMarkdownImage } from '../utils/markdown';
 import { MarkdownEditor } from './MarkdownEditor';
 import { MarkdownPreview, type MarkdownSelection } from './MarkdownPreview';
 import { NotesNotice } from './NotesNotice';
 import { WordCount } from './WordCount';
-
-export type NoteMode = 'preview' | 'edit' | 'raw';
-
-export type ContentState =
-  | { status: 'loading' }
-  | { status: 'ready' }
-  | { status: 'error'; message: string };
 
 type NoteBodyProps = {
   hasNote: boolean;

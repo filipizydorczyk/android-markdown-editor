@@ -1,10 +1,6 @@
 import { Parser } from 'htmlparser2';
 
-export type LinkMetadata = {
-  title: string;
-  description?: string;
-  imageUrl?: string;
-};
+import type { LinkMetadata } from '../model/link';
 
 const MAX_HTML_BYTES = 1024 * 1024;
 
